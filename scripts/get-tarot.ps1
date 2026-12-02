@@ -110,13 +110,10 @@ try {
         Write-Host 'Checking GitHub for the latest stable release...'
     }
 
-
-    $apiUrl = "https://api.github.com/repos/$Owner/$Repository/releases/latest"
-
     Write-Host "apiUrl = ",$apiUrl
     Write-Host 'Checking GitHub for the latest release...'
 
-    throw "TESTING"
+    #throw "TESTING"
 
     $release = Invoke-RestMethod `
         -Uri $apiUrl `
@@ -126,9 +123,11 @@ try {
             'X-GitHub-Api-Version' = '2022-11-28'
         }
 
-    if ($release.draft -or $release.prerelease) {
-        Stop-Installation 'The returned release is not a stable release.'
-    }
+        If (! $PreRelease) {
+            if ($release.draft -or $release.prerelease) {
+            Stop-Installation 'The returned release is not a stable release.'
+            }
+        }
 
     Write-Host "Release: $($release.tag_name)"
 
