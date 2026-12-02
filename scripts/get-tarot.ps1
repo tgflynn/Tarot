@@ -182,6 +182,8 @@ try {
         -OutFile $WorkbookTemp `
         -Headers @{ 'User-Agent' = 'Tarot-Installer' }
 
+    Write-Log "Downloaded to:, $($WorkbookTemp)"
+
     <# 
     Invoke-WebRequest `
         -Uri $hashAsset.browser_download_url `
@@ -246,7 +248,7 @@ try {
         }
     }
 
-    Write-Log "Before Unblock-File"
+    Write-Log "Before Unblock-File, Path = $Destination"
     # Remove Mark of the Web.
     Unblock-File -Path $Destination
     Write-Log "After Unblock-File"
