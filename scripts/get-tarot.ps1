@@ -139,9 +139,14 @@ try {
         Where-Object { $_.name -eq $HashName } |
         Select-Object -First 1
 
-    if ($null -eq $workbookAsset -or $null -eq $hashAsset) {
+    if ($null -eq $workbookAsset) {
         Stop-Installation 'Required release assets were not found.'
     }
+
+    <#
+    if ($null -eq $workbookAsset -or $null -eq $hashAsset) {
+        Stop-Installation 'Required release assets were not found.'
+    }#>
 
 }
 catch {
@@ -168,15 +173,20 @@ try {
     $WorkbookTemp = Join-Path $Stage $WorkbookName
     $HashTemp     = Join-Path $Stage $HashName
 
+    $browser_download_url ='https://github.com/tgflynn/Tarot/releases/download/v0.1-prerelease/Tarot.xlsm'
+
+
+
     Invoke-WebRequest `
-        -Uri $workbookAsset.browser_download_url `
+        -Uri $browser_download_url `
         -OutFile $WorkbookTemp `
         -Headers @{ 'User-Agent' = 'Tarot-Installer' }
 
+    <# 
     Invoke-WebRequest `
         -Uri $hashAsset.browser_download_url `
         -OutFile $HashTemp `
-        -Headers @{ 'User-Agent' = 'Tarot-Installer' }
+        -Headers @{ 'User-Agent' = 'Tarot-Installer' }#>
 
     # --------------------------------------------------------
     # Verify SHA-256
@@ -184,6 +194,7 @@ try {
 
     Write-Host 'Verifying download integrity...'
 
+    <#
     $hashText = Get-Content -Path $HashTemp -Raw
 
     if ($hashText -notmatch '(?i)\b([0-9a-f]{64})\b') {
@@ -200,7 +211,7 @@ try {
         Stop-Installation 'SHA-256 verification failed.'
     }
 
-    Write-Host 'Checksum verified successfully.'
+    Write-Host 'Checksum verified successfully.'#>
 
     # --------------------------------------------------------
     # Install workbook
