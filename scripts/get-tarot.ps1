@@ -244,11 +244,12 @@ try {
         if (Test-Path "$Destination.bak") {
             Move-Item "$Destination.bak" $Destination -Force
         }
-        throw
     }
 
+    Write-Log "Before Unblock-File"
     # Remove Mark of the Web.
     Unblock-File -Path $Destination
+    Write-Log "After Unblock-File"
 
     Write-Log "Installed release $($release.tag_name)"
 
