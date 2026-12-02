@@ -16,7 +16,8 @@
 
 [CmdletBinding()]
 param(
-    [switch]$NoLaunch
+    [switch]$NoLaunch,
+    [switch]$PreRelease
 )
 
 Set-StrictMode -Version Latest
@@ -100,10 +101,22 @@ if (-not (Test-ExcelInstalled)) {
 # ------------------------------------------------------------
 
 try {
+    if ($PreRelease) {
+        $apiUrl = "https://api.github.com/repos/$Owner/$Repository/releases?per_page=100"
+        Write-Host 'Checking GitHub for the latest pre-release...'
+    }
+    else {
+        $apiUrl = "https://api.github.com/repos/$Owner/$Repository/releases/latest"
+        Write-Host 'Checking GitHub for the latest stable release...'
+    }
+
 
     $apiUrl = "https://api.github.com/repos/$Owner/$Repository/releases/latest"
 
+    Write-Host "apiUrl = ",$apiUrl
     Write-Host 'Checking GitHub for the latest release...'
+
+    throw "TESTING"
 
     $release = Invoke-RestMethod `
         -Uri $apiUrl `
