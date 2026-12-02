@@ -175,7 +175,7 @@ try {
 
     $browser_download_url ='https://github.com/tgflynn/Tarot/releases/download/v0.1-prerelease/Tarot.xlsm'
 
-
+    $test = "this is a test"
 
     Invoke-WebRequest `
         -Uri $browser_download_url `
