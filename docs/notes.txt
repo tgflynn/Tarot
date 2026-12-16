@@ -1,0 +1,16 @@
+2026-12-16T16:35
+
+  This may be the correct URL for a Tarot card image:
+  
+  https://commons.wikimedia.org/wiki/File:RWS_Tarot_00_Fool.jpg
+  
+  This example is also provided:
+
+  <a href="https://commons.wikimedia.org/wiki/File:RWS_Tarot_00_Fool.jpg">Pamela Colman Smith</a>
+  , Public domain, via Wikimedia Commons  
+  
+ 16:43
+  
+    It is possible that in addition to a problem with the URL output itself,
+    I am also having a problem due to not specifying the mime type in the
+    https request.
