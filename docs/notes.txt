@@ -14,3 +14,19 @@
     It is possible that in addition to a problem with the URL output itself,
     I am also having a problem due to not specifying the mime type in the
     https request.
+    
+2026-12-18T12:00
+
+Here are some VBA character and String related functions:
+
+Chr(CharCode As Long) As ?
+
+There is a possibly related type called Characters
+
+16:16
+  I was able to glean some hints from the version of Visual Basic included
+  with Visual Studio, but much of them aren't applicable to Excel VBA.
+  
+  However I was nonetheless able to figure out that most of the string
+  related functions are hidden as static methods in the Strings class/module. For
+  examples see the currently non-working function: MyFormatMajorArcanaAsURL.
