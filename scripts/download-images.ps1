@@ -11,12 +11,13 @@ function Get-ImageFromURL {
         [string]$url
     )
     $name = ConvertFrom-URL-Name $url
-    Invoke-WebRequest `
+    $response = Invoke-WebRequest `
         -Uri $url `
         -OutFile $name `
         -Headers @{
           'User-Agent' = 'Tarot-Downloader/0.1 (contact: tgf6673140@outlook.com)'
         }
+    Write-Host "response = ", $response
 }
 
 function Read-URLList {
